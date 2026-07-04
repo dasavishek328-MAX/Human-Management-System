@@ -1,1 +1,1 @@
-# Human-Management-System
+# Human-Resource-Management-System
