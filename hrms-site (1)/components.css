@@ -1,0 +1,327 @@
+/* --- LAYOUT & NAVIGATION --- */
+.navbar {
+    background: var(--caramel);
+    color: var(--white);
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(43, 103, 119, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+    z-index: 0;
+}
+
+.nav-brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    z-index: 1;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 1px;
+    animation: fadeInUp 0.6s ease;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    z-index: 1;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nav-links button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    cursor: pointer;
+    opacity: 0.9;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-links button:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.3);
+    border-color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* --- AUTHENTICATION VIEW --- */
+.auth-container {
+    max-width: 450px;
+    margin: 10vh auto;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    animation: fadeInUp 0.8s ease;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(43, 103, 119, 0.15);
+}
+
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg, rgba(43, 103, 119, 0.08), rgba(200, 216, 228, 0.08));
+    animation: rotate 20s linear infinite;
+    z-index: 0;
+}
+
+.auth-container h2 {
+    margin-bottom: 1.5rem;
+    color: var(--caramel);
+    font-size: 1.8rem;
+    font-weight: 800;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(43, 103, 119, 0.1);
+    background: var(--white);
+    transform: scale(1.02);
+}
+
+.auth-switch {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--caramel);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+}
+
+.auth-switch:hover {
+    color: var(--caramel-dark);
+    text-decoration: none;
+}
+
+/* --- DASHBOARDS & CARDS --- */
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+    border-color: rgba(43, 103, 119, 0.2);
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+    border-color: rgba(200, 216, 228, 0.2);
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+    border-color: rgba(43, 103, 119, 0.2);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--caramel);
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(43, 103, 119, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(43, 103, 119, 0.15);
+    border-color: rgba(43, 103, 119, 0.4);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+.card h3 {
+    color: var(--caramel);
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* --- TABLES --- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(43, 103, 119, 0.1);
+    border: 1px solid rgba(43, 103, 119, 0.1);
+    animation: fadeInUp 0.8s ease;
+}
+
+.data-table th {
+    background: var(--caramel);
+    color: var(--white);
+    font-weight: 700;
+    padding: 1.2rem;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+}
+
+.data-table td {
+    padding: 1rem 1.2rem;
+    border-bottom: 2px solid rgba(43, 103, 119, 0.1);
+    transition: all 0.3s ease;
+}
+
+.data-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.data-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(43, 103, 119, 0.05), rgba(200, 216, 228, 0.05));
+    transform: scale(1.01);
+    box-shadow: inset 0 0 10px rgba(43, 103, 119, 0.1);
+}
+
+/* Hover effects for rows */
+table tbody tr {
+    animation: fadeInUp 0.6s ease backwards;
+}
+
+table tbody tr:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+table tbody tr:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+table tbody tr:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+table tbody tr:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+table tbody tr:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    margin-top: 2.5rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--caramel);
+}
+
+/* --- FORMS & PANELS --- */
+.panel {
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(43, 103, 119, 0.1);
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease;
+    border: 2px solid rgba(43, 103, 119, 0.15);
+}
